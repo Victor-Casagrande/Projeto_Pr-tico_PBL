@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PBL Funcional - E-commerce</title>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --success: #16a34a;
+        --error: #dc2626;
+        --bg-color: #f8fafc;
+        --text-color: #1e293b;
+        --border-color: #e2e8f0;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+      .container {
+        width: 100%;
+        max-width: 800px;
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      h1,
+      h2 {
+        color: var(--primary);
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 0.5rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+      th {
+        background-color: var(--primary);
+        color: white;
+        font-weight: 600;
+      }
+      tr:hover {
+        background-color: #f1f5f9;
+      }
+      .summary {
+        margin-top: 1rem;
+        font-weight: bold;
+        text-align: right;
+        padding: 1rem;
+        background-color: #e0f2fe;
+        border-radius: 8px;
+      }
+      .test-panel {
+        background-color: #f8fafc;
+        border: 1px solid var(--border-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+      }
+      button {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background-color: #1d4ed8;
+      }
+      ul#lista-testes {
+        list-style-type: none;
+        padding-left: 0;
+        margin-top: 1.5rem;
+        font-family: monospace;
+        font-size: 0.95rem;
+      }
+      li {
+        padding: 0.5rem;
+        margin-bottom: 0.25rem;
+        border-radius: 4px;
+        background: white;
+        border-left: 4px solid transparent;
+      }
+      .teste-passou {
+        border-left-color: var(--success);
+      }
+      .teste-falhou {
+        border-left-color: var(--error);
+      }
+    </style>
+    <script src="analise.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Projeção Financeira: Categoria Tech</h1>
+      <p>
+        Dados processados via Pipeline Funcional: Filtrar -> Adicionar Imposto
+        -> Ordenar -> Resumir.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Valor Base (R$)</th>
+            <th>Valor c/ Imposto (15%)</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-body"></tbody>
+      </table>
+      <div id="resumo-total" class="summary"></div>
+    </div>
+
+    <div class="container test-panel">
+      <h2>Testes Unitários</h2>
+      <p>
+        Verificação da pureza das funções, imutabilidade e integridade dos
+        Pipelines e restrições do projeto.
+      </p>
+
+      <button onclick="rodarTestesUI()">Executar Testes de Validação</button>
+
+      <ul id="lista-testes"></ul>
+    </div>
+  </body>
+</html>
